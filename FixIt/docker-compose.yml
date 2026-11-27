@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    restart: on-failure
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/fixit
+      - MONGO_URI=mongodb://mongo:27017/fixit
+      - PORT=5000
+      - JWT_SECRET=fixit_jwt_secret_dev_2024_change_in_prod
+      - COOKIE_SECRET=fixit_cookie_secret_dev_2024
+      - CLIENT_URL=http://localhost:5173
+    depends_on:
+      - mongo
+
+  client:
+    build: ./client
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_PROXY_TARGET=http://server:5000
+      - VITE_API_URL=http://localhost:5000/api
+      - VITE_UPLOADS_URL=http://localhost:5000/uploads
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:

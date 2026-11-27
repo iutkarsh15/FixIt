@@ -1,0 +1,12 @@
+{
+  "name": "fixit-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./server\" --filter \"./client\" dev",
+    "dev:client": "pnpm --filter \"./client\" dev",
+    "dev:server": "pnpm --filter \"./server\" dev",
+    "build": "pnpm --filter \"./client\" build",
+    "seed": "node server/seed.js"
+  }
+}

@@ -1,0 +1,39 @@
+#! client-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: client
+    namespace: fixit
+    labels:
+        com.docker.compose.project: fixit
+        com.docker.compose.service: client
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: fixit
+            com.docker.compose.service: client
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: fixit
+                com.docker.compose.service: client
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: client
+                  image: fixit-client
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: VITE_API_URL
+                      value: "http://localhost:5000/api"
+                    - name: VITE_PROXY_TARGET
+                      value: "http://server:5000"
+                    - name: VITE_UPLOADS_URL
+                      value: "http://localhost:5000/uploads"
+                  ports:
+                    - name: client-5173
+                      containerPort: 5173

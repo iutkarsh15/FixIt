@@ -1,0 +1,46 @@
+#! server-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: server
+    namespace: fixit
+    labels:
+        com.docker.compose.project: fixit
+        com.docker.compose.service: server
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: fixit
+            com.docker.compose.service: server
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: fixit
+                com.docker.compose.service: server
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: OnFailure
+            containers:
+                - name: server
+                  image: fixit-server
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: CLIENT_URL
+                      value: "http://localhost:5173"
+                    - name: COOKIE_SECRET
+                      value: "fixit_cookie_secret_dev_2024"
+                    - name: JWT_SECRET
+                      value: "fixit_jwt_secret_dev_2024_change_in_prod"
+                    - name: MONGODB_URI
+                      value: "mongodb://mongo:27017/fixit"
+                    - name: MONGO_URI
+                      value: "mongodb://mongo:27017/fixit"
+                    - name: PORT
+                      value: "5000"
+                  ports:
+                    - name: server-5000
+                      containerPort: 5000
